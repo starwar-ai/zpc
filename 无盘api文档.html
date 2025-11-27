@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL-Kit-V2 HTTP API 文档</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar h2 {
+            color: #3498db;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            background-color: #34495e;
+            color: #3498db;
+            padding-left: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .section h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .endpoint {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        .method.post {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .method.get {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .path {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge.leader {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .description {
+            margin: 15px 0;
+            color: #6c757d;
+            font-size: 15px;
+        }
+
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .param-table th {
+            background-color: #e9ecef;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+
+        .param-table td {
+            padding: 10px 12px;
+            border: 1px solid #dee2e6;
+        }
+
+        .param-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .code-block {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .code-block .comment {
+            color: #75715e;
+        }
+
+        .code-block .string {
+            color: #e6db74;
+        }
+
+        .code-block .number {
+            color: #ae81ff;
+        }
+
+        .code-block .key {
+            color: #f92672;
+        }
+
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .error-box {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #e83e8c;
+        }
+
+        .toc {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+
+        .toc h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .back-to-top:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .example-tabs {
+            display: flex;
+            margin-top: 20px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-bottom: none;
+            margin-right: 5px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .tab.active {
+            background-color: white;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>API 目录</h2>
+            <ul>
+                <li><a href="#overview">概述</a></li>
+                <li><a href="#authentication">认证与授权</a></li>
+                <li><a href="#response-format">响应格式</a></li>
+                <li><a href="#workstation">工作站管理</a></li>
+                <li><a href="#workstation-control">工作站控制</a></li>
+                <li><a href="#workstation-group">工作站分组</a></li>
+                <li><a href="#workstation-cache">工作站缓存</a></li>
+                <li><a href="#workstation-pre">工作站预处理</a></li>
+                <li><a href="#volume">卷管理</a></li>
+                <li><a href="#hardware">硬件管理</a></li>
+                <li><a href="#pnp">PNP管理</a></li>
+                <li><a href="#scope">场所管理</a></li>
+                <li><a href="#machine">物理机管理</a></li>
+                <li><a href="#machine-group">物理机分组</a></li>
+                <li><a href="#remit">工作组管理</a></li>
+                <li><a href="#router">路由器管理</a></li>
+                <li><a href="#switch">交换机管理</a></li>
+                <li><a href="#vlan">VLAN管理</a></li>
+                <li><a href="#column">栏目管理</a></li>
+                <li><a href="#system">系统管理</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="header">
+                <h1>DL-Kit-V2 HTTP API 文档</h1>
+                <p>无盘系统控制平台 RESTful API 完整参考文档</p>
+                <p style="font-size: 14px; margin-top: 10px;">版本: 2.0 | 框架: Gin | 协议: HTTP/JSON</p>
+            </div>
+
+            <!-- 概述 -->
+            <section id="overview" class="section">
+                <h2>📋 概述</h2>
+                <p>DL-Kit-V2 是一个基于 Go 语言和 Gin 框架开发的无盘系统控制平台,提供完整的工作站管理、卷管理、硬件管理等功能。</p>
+
+                <h3>系统架构</h3>
+                <ul>
+                    <li><strong>开发语言:</strong> Go 1.18</li>
+                    <li><strong>Web 框架:</strong> Gin v1.6.3</li>
+                    <li><strong>数据库:</strong> SQLite (默认) / MySQL (可选)</li>
+                    <li><strong>ORM:</strong> GORM</li>
+                    <li><strong>架构模式:</strong> Leader/Follower 高可用架构</li>
+                </ul>
+
+                <h3>基础 URL</h3>
+                <div class="code-block">
+<span class="comment"># 主控制服务 (默认端口)</span>
+http://192.168.20.200:19911
+
+<span class="comment"># 同步服务</span>
+http://localhost:7778
+                </div>
+
+                <h3>所有端点前缀</h3>
+                <p>所有 API 端点均以 <code>/api</code> 为前缀。例如:</p>
+                <div class="code-block">
+POST /api/workstation/create
+POST /api/volume/query
+                </div>
+
+                <div class="info-box">
+                    <strong>📌 注意:</strong> 所有 API 请求均使用 <strong>POST</strong> 方法,请求和响应格式均为 <strong>JSON</strong>。
+                </div>
+            </section>
+
+            <!-- 认证与授权 -->
+            <section id="authentication" class="section">
+                <h2>🔐 认证与授权</h2>
+
+                <h3>Leader/Follower 模式</h3>
+                <p>本系统采用 Leader/Follower 选举机制进行授权管理,而非传统的 JWT Token 认证。</p>
+
+                <div class="warning-box">
+                    <strong>⚠️ 重要:</strong> 标记为 <span class="badge leader">Leader Only</span> 的接口仅能在 Leader 节点上执行,Follower 节点只有只读权限。
+                </div>
+
+                <h3>权限说明</h3>
+                <table class="param-table">
+                    <thead>
+                        <tr>
+                            <th>角色</th>
+                            <th>权限</th>
+                            <th>可执行操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Leader</strong></td>
+                            <td>读写权限</td>
+                            <td>所有 API 接口 (包括创建、修改、删除)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Follower</strong></td>
+                            <td>只读权限</td>
+                            <td>仅查询类 API 接口</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>中间件</h3>
+                <ul>
+                    <li><strong>CORS:</strong> 跨域资源共享支持</li>
+                    <li><strong>Leader Check:</strong> Leader/Follower 角色验证</li>
+                    <li><strong>Operation Record:</strong> 操作日志记录</li>
+                    <li><strong>Recover:</strong> Panic 恢复</li>
+                </ul>
+            </section>
+
+            <!-- 响应格式 -->
+            <section id="response-format" class="section">
+                <h2>📤 响应格式</h2>
+
+                <h3>标准响应结构</h3>
+                <p>所有 API 响应均遵循统一的 JSON 格式:</p>
+
+                <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,       <span class="comment">// 状态: "success" 或 "failed"</span>
+  <span class="key">"data"</span>: {},                    <span class="comment">// 响应数据 (可选)</span>
+  <span class="key">"message"</span>: <span class="string">"操作成功"</span>       <span class="comment">// 消息描述</span>
+}
+                </div>
+
+                <h3>成功响应示例</h3>
+                <div class="success-box">
+                    <strong>HTTP 200 OK</strong>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"guid"</span>: <span class="string">"{12345678-1234-1234-1234-123456789ABC}"</span>,
+    <span class="key">"name"</span>: <span class="string">"工作站001"</span>
+  },
+  <span class="key">"message"</span>: <span class="string">"创建客户机成功"</span>
+}
+                    </div>
+                </div>
+
+                <h3>失败响应示例</h3>
+                <div class="error-box">
+                    <strong>HTTP 200 OK (业务错误)</strong>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"failed"</span>,
+  <span class="key">"data"</span>: <span class="string">"请求的参数错误"</span>,
+  <span class="key">"message"</span>: <span class="string">"参数错误"</span>
+}
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>📌 说明:</strong> 即使业务逻辑失败,HTTP 状态码仍为 200,需通过 <code>state</code> 字段判断实际执行结果。
+                </div>
+            </section>
+
+            <!-- 工作站管理 -->
+            <section id="workstation" class="section">
+                <h2>💻 工作站管理 API</h2>
+                <p>管理无盘工作站的创建、修改、删除和查询操作。</p>
+
+                <!-- 初始化资源 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstation/initial</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">初始化工作站资源。用于系统初始设置或批量初始化工作站配置。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>count</td>
+                                <td>uint</td>
+                                <td>是</td>
+                                <td>工作站数量 (最大 25600)</td>
+                            </tr>
+                            <tr>
+                                <td>groupGuid</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>工作站分组 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID (格式: {XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX})</td>
+                            </tr>
+                            <tr>
+                                <td>startIp</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>起始 IP 地址</td>
+                            </tr>
+                            <tr>
+                                <td>preFix</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>工作站名称前缀</td>
+                            </tr>
+                            <tr>
+                                <td>startCount</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>起始编号</td>
+                            </tr>
+                            <tr>
+                                <td>suffix</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>工作站名称后缀</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/workstation/initial
+Content-Type: application/json
+
+{
+  <span class="key">"count"</span>: <span class="number">10</span>,
+  <span class="key">"groupGuid"</span>: <span class="string">"{11111111-1111-1111-1111-111111111111}"</span>,
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+  <span class="key">"startIp"</span>: <span class="string">"192.168.1.100"</span>,
+  <span class="key">"preFix"</span>: <span class="string">"WK"</span>,
+  <span class="key">"startCount"</span>: <span class="string">"001"</span>,
+  <span class="key">"suffix"</span>: <span class="string">""</span>,
+  <span class="key">"pxe"</span>: {
+    <span class="key">"subnetMask"</span>: <span class="string">"255.255.255.0"</span>,
+    <span class="key">"gateRouter"</span>: <span class="string">"192.168.1.1"</span>,
+    <span class="key">"dns0"</span>: <span class="string">"8.8.8.8"</span>
+  }
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {},
+  <span class="key">"message"</span>: <span class="string">"初始化资源成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 创建工作站 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstation/create</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">创建一个或多个新的工作站。支持批量创建,自动分配 IP 和名称。</div>
+
+                    <h4>请求参数 (与 initial 相同,另含以下字段)</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>mac</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>MAC 地址 (格式: AA:BB:CC:DD:EE:FF)</td>
+                            </tr>
+                            <tr>
+                                <td>virtual</td>
+                                <td>uint32</td>
+                                <td>否</td>
+                                <td>是否虚拟机 (0: 否, 1: 是)</td>
+                            </tr>
+                            <tr>
+                                <td>bootKit.volumeGuid1</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>系统镜像 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>cacheConfig.cacheEnable</td>
+                                <td>int</td>
+                                <td>否</td>
+                                <td>缓存启用 (0: 关, 1: 开)</td>
+                            </tr>
+                            <tr>
+                                <td>cacheConfig.cacheSize</td>
+                                <td>int</td>
+                                <td>否</td>
+                                <td>缓存大小 (MB)</td>
+                            </tr>
+                            <tr>
+                                <td>resConfig.width</td>
+                                <td>int</td>
+                                <td>否</td>
+                                <td>分辨率宽度</td>
+                            </tr>
+                            <tr>
+                                <td>resConfig.height</td>
+                                <td>int</td>
+                                <td>否</td>
+                                <td>分辨率高度</td>
+                            </tr>
+                            <tr>
+                                <td>resConfig.refresh</td>
+                                <td>int</td>
+                                <td>否</td>
+                                <td>刷新率 (Hz)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/workstation/create
+Content-Type: application/json
+
+{
+  <span class="key">"count"</span>: <span class="number">1</span>,
+  <span class="key">"groupGuid"</span>: <span class="string">"{11111111-1111-1111-1111-111111111111}"</span>,
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+  <span class="key">"startIp"</span>: <span class="string">"192.168.1.150"</span>,
+  <span class="key">"preFix"</span>: <span class="string">"PC"</span>,
+  <span class="key">"startCount"</span>: <span class="string">"100"</span>,
+  <span class="key">"mac"</span>: <span class="string">"AA:BB:CC:DD:EE:FF"</span>,
+  <span class="key">"virtual"</span>: <span class="number">0</span>,
+  <span class="key">"pxe"</span>: {
+    <span class="key">"subnetMask"</span>: <span class="string">"255.255.255.0"</span>,
+    <span class="key">"gateRouter"</span>: <span class="string">"192.168.1.1"</span>,
+    <span class="key">"dns0"</span>: <span class="string">"8.8.8.8"</span>,
+    <span class="key">"dns1"</span>: <span class="string">"8.8.4.4"</span>
+  },
+  <span class="key">"bootKit"</span>: {
+    <span class="key">"volumeGuid1"</span>: <span class="string">"{33333333-3333-3333-3333-333333333333}"</span>,
+    <span class="key">"infoGuid"</span>: <span class="string">"{44444444-4444-4444-4444-444444444444}"</span>,
+    <span class="key">"dataGuid"</span>: <span class="string">"{55555555-5555-5555-5555-555555555555}"</span>
+  },
+  <span class="key">"cacheConfig"</span>: {
+    <span class="key">"cacheEnable"</span>: <span class="number">1</span>,
+    <span class="key">"cacheSize"</span>: <span class="number">2048</span>
+  },
+  <span class="key">"resConfig"</span>: {
+    <span class="key">"width"</span>: <span class="number">1920</span>,
+    <span class="key">"height"</span>: <span class="number">1080</span>,
+    <span class="key">"refresh"</span>: <span class="number">60</span>
+  }
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"guid"</span>: <span class="string">"{66666666-6666-6666-6666-666666666666}"</span>,
+    <span class="key">"workstationName"</span>: <span class="string">"PC100"</span>,
+    <span class="key">"yourAddr"</span>: <span class="string">"192.168.1.150"</span>
+  },
+  <span class="key">"message"</span>: <span class="string">"创建客户机成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 更新工作站 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstation/update</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">更新一个或多个工作站的配置信息。支持批量更新。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guids</td>
+                                <td>[]string</td>
+                                <td>是</td>
+                                <td>要更新的工作站 GUID 列表</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>updates</td>
+                                <td>object</td>
+                                <td>是</td>
+                                <td>要更新的字段集合 (key-value 对)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/workstation/update
+Content-Type: application/json
+
+{
+  <span class="key">"guids"</span>: [
+    <span class="string">"{66666666-6666-6666-6666-666666666666}"</span>
+  ],
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+  <span class="key">"updates"</span>: {
+    <span class="key">"workstationName"</span>: <span class="string">"PC100-Updated"</span>,
+    <span class="key">"pxe"</span>: {
+      <span class="key">"yourAddr"</span>: <span class="string">"192.168.1.151"</span>
+    },
+    <span class="key">"cacheConfig"</span>: {
+      <span class="key">"cacheSize"</span>: <span class="number">4096</span>
+    }
+  }
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {},
+  <span class="key">"message"</span>: <span class="string">"修改客户机成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 删除工作站 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstation/remove</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">删除一个或多个工作站。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guids</td>
+                                <td>[]string</td>
+                                <td>是</td>
+                                <td>要删除的工作站 GUID 列表</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/workstation/remove
+Content-Type: application/json
+
+{
+  <span class="key">"guids"</span>: [
+    <span class="string">"{66666666-6666-6666-6666-666666666666}"</span>,
+    <span class="string">"{77777777-7777-7777-7777-777777777777}"</span>
+  ],
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {},
+  <span class="key">"message"</span>: <span class="string">"删除客户机成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 查询工作站 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstation/query</span>
+                    </div>
+                    <div class="description">查询工作站信息。支持条件筛选、分页和排序。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>工作站 GUID (精确查询)</td>
+                            </tr>
+                            <tr>
+                                <td>groupGuid</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>分组 GUID (筛选)</td>
+                            </tr>
+                            <tr>
+                                <td>name</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>名称关键字 (模糊查询)</td>
+                            </tr>
+                            <tr>
+                                <td>page</td>
+                                <td>int</td>
+                                <td>否</td>
+                                <td>页码 (从 1 开始)</td>
+                            </tr>
+                            <tr>
+                                <td>pageSize</td>
+                                <td>int</td>
+                                <td>否</td>
+                                <td>每页数量</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/workstation/query
+Content-Type: application/json
+
+{
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+  <span class="key">"groupGuid"</span>: <span class="string">"{11111111-1111-1111-1111-111111111111}"</span>,
+  <span class="key">"name"</span>: <span class="string">"PC"</span>,
+  <span class="key">"page"</span>: <span class="number">1</span>,
+  <span class="key">"pageSize"</span>: <span class="number">20</span>
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"workstations"</span>: [
+      {
+        <span class="key">"guid"</span>: <span class="string">"{66666666-6666-6666-6666-666666666666}"</span>,
+        <span class="key">"workstationName"</span>: <span class="string">"PC100"</span>,
+        <span class="key">"mac"</span>: <span class="string">"AA:BB:CC:DD:EE:FF"</span>,
+        <span class="key">"yourAddr"</span>: <span class="string">"192.168.1.150"</span>,
+        <span class="key">"groupGuid"</span>: <span class="string">"{11111111-1111-1111-1111-111111111111}"</span>,
+        <span class="key">"groupName"</span>: <span class="string">"一楼机房"</span>,
+        <span class="key">"volumeGuid1"</span>: <span class="string">"{33333333-3333-3333-3333-333333333333}"</span>,
+        <span class="key">"mirrorName1"</span>: <span class="string">"Win10专业版"</span>,
+        <span class="key">"online"</span>: <span class="number">1</span>,
+        <span class="key">"super"</span>: <span class="number">0</span>,
+        <span class="key">"forbid"</span>: <span class="number">0</span>
+      }
+    ],
+    <span class="key">"workstationCount"</span>: {
+      <span class="key">"total"</span>: <span class="number">1</span>,
+      <span class="key">"online"</span>: <span class="number">1</span>,
+      <span class="key">"offline"</span>: <span class="number">0</span>
+    },
+    <span class="key">"pageInfo"</span>: {
+      <span class="key">"page"</span>: <span class="number">1</span>,
+      <span class="key">"pageSize"</span>: <span class="number">20</span>,
+      <span class="key">"total"</span>: <span class="number">1</span>
+    }
+  },
+  <span class="key">"message"</span>: <span class="string">"查询客户机成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 查询PNP -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstation/queryPnp</span>
+                    </div>
+                    <div class="description">查询工作站的 PNP (即插即用) 应用状态。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"guid"</span>: <span class="string">"{88888888-8888-8888-8888-888888888888}"</span>,
+      <span class="key">"workstationName"</span>: <span class="string">"PC100"</span>,
+      <span class="key">"pnpStatus"</span>: <span class="number">1</span>,
+      <span class="key">"pnpType"</span>: <span class="string">"显卡"</span>
+    }
+  ],
+  <span class="key">"message"</span>: <span class="string">"查询PNP成功"</span>
+}
+                    </div>
+                </div>
+            </section>
+
+            <!-- 工作站控制 -->
+            <section id="workstation-control" class="section">
+                <h2>🎮 工作站控制 API</h2>
+                <p>控制工作站的开关机、重启、禁用等操作。</p>
+
+                <!-- 关机 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/shutdown</span>
+                    </div>
+                    <div class="description">关闭一个或多个工作站。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guids</td>
+                                <td>[]string</td>
+                                <td>是</td>
+                                <td>工作站 GUID 列表</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/workstationCtrl/shutdown
+Content-Type: application/json
+
+{
+  <span class="key">"guids"</span>: [
+    <span class="string">"{66666666-6666-6666-6666-666666666666}"</span>
+  ],
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {},
+  <span class="key">"message"</span>: <span class="string">"关机命令已发送"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 唤醒 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/awake</span>
+                    </div>
+                    <div class="description">通过网络唤醒 (Wake-on-LAN) 启动工作站。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guids</td>
+                                <td>[]string</td>
+                                <td>是</td>
+                                <td>工作站 GUID 列表</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {},
+  <span class="key">"message"</span>: <span class="string">"唤醒命令已发送"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 重启 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/restart</span>
+                    </div>
+                    <div class="description">重启工作站。</div>
+
+                    <h4>请求参数</h4>
+                    <p>同 shutdown 接口。</p>
+                </div>
+
+                <!-- 禁用 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/forbid</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">禁用工作站,禁止其启动。</div>
+
+                    <h4>请求参数</h4>
+                    <p>同 shutdown 接口。</p>
+                </div>
+
+                <!-- 启用 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/allow</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">启用已禁用的工作站。</div>
+
+                    <h4>请求参数</h4>
+                    <p>同 shutdown 接口。</p>
+                </div>
+
+                <!-- 开启超级 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/startSuper</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">开启超级管理员模式,允许对系统盘进行修改,重启后保存更改。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>工作站 GUID (仅支持单个)</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="warning-box">
+                        <strong>⚠️ 警告:</strong> 超级管理员模式下对系统所做的修改将永久保存到镜像中,请谨慎操作!
+                    </div>
+                </div>
+
+                <!-- 关闭超级 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/stopSuper</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">关闭超级管理员模式,保存修改并应用到其他工作站。</div>
+
+                    <h4>请求参数</h4>
+                    <p>同 startSuper 接口。</p>
+                </div>
+
+                <!-- 导入MAC -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/importMac</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">批量导入工作站 MAC 地址表。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>data</td>
+                                <td>[]object</td>
+                                <td>是</td>
+                                <td>MAC 地址数据</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/workstationCtrl/importMac
+Content-Type: application/json
+
+{
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"workstationName"</span>: <span class="string">"PC100"</span>,
+      <span class="key">"mac"</span>: <span class="string">"AA:BB:CC:DD:EE:FF"</span>,
+      <span class="key">"yourAddr"</span>: <span class="string">"192.168.1.150"</span>
+    },
+    {
+      <span class="key">"workstationName"</span>: <span class="string">"PC101"</span>,
+      <span class="key">"mac"</span>: <span class="string">"AA:BB:CC:DD:EE:00"</span>,
+      <span class="key">"yourAddr"</span>: <span class="string">"192.168.1.151"</span>
+    }
+  ]
+}
+                    </div>
+                </div>
+
+                <!-- 导出MAC -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/workstationCtrl/exportMac</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">导出工作站 MAC 地址表。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"workstationName"</span>: <span class="string">"PC100"</span>,
+      <span class="key">"mac"</span>: <span class="string">"AA:BB:CC:DD:EE:FF"</span>,
+      <span class="key">"yourAddr"</span>: <span class="string">"192.168.1.150"</span>
+    }
+  ],
+  <span class="key">"message"</span>: <span class="string">"导出MAC成功"</span>
+}
+                    </div>
+                </div>
+            </section>
+
+            <!-- 卷管理 -->
+            <section id="volume" class="section">
+                <h2>💾 卷管理 API</h2>
+                <p>管理系统镜像、游戏盘、虚拟盘等卷资源。</p>
+
+                <!-- 查询卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/query</span>
+                    </div>
+                    <div class="description">查询卷信息。支持按类型、状态筛选,返回树形结构。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID (格式: {GUID})</td>
+                            </tr>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>卷 GUID (空表示查询所有)</td>
+                            </tr>
+                            <tr>
+                                <td>type1</td>
+                                <td>[]uint32</td>
+                                <td>否</td>
+                                <td>类型筛选 (0-13): 0=所有, 1=系统盘, 2=游戏盘, 3=虚拟盘等</td>
+                            </tr>
+                            <tr>
+                                <td>workStatus</td>
+                                <td>[]uint32</td>
+                                <td>否</td>
+                                <td>工作状态 (0-8): 0=正常, 1=挂载, 2=合并, 3=超管等</td>
+                            </tr>
+                            <tr>
+                                <td>pool</td>
+                                <td>uint32</td>
+                                <td>否</td>
+                                <td>范围: 0=所有, 1=仅卷, 2=仅卷池</td>
+                            </tr>
+                            <tr>
+                                <td>upLevel</td>
+                                <td>uint32</td>
+                                <td>否</td>
+                                <td>向上层级 (0=无限制)</td>
+                            </tr>
+                            <tr>
+                                <td>downLevel</td>
+                                <td>uint32</td>
+                                <td>否</td>
+                                <td>向下层级 (0=无限制)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/volume/query
+Content-Type: application/json
+
+{
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+  <span class="key">"type1"</span>: [<span class="number">1</span>],  <span class="comment">// 仅查询系统盘</span>
+  <span class="key">"workStatus"</span>: [<span class="number">0</span>, <span class="number">1</span>],  <span class="comment">// 正常和挂载状态</span>
+  <span class="key">"pool"</span>: <span class="number">1</span>  <span class="comment">// 仅卷</span>
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"id"</span>: <span class="string">"{33333333-3333-3333-3333-333333333333}"</span>,
+      <span class="key">"parentGuid"</span>: <span class="string">""</span>,
+      <span class="key">"label"</span>: <span class="string">"Win10专业版"</span>,
+      <span class="key">"type1"</span>: <span class="number">1</span>,
+      <span class="key">"domain"</span>: <span class="number">0</span>,
+      <span class="key">"path1"</span>: <span class="string">"D:\\Images\\Win10.vhd"</span>,
+      <span class="key">"size1"</span>: <span class="number">53687091200</span>,
+      <span class="key">"workStatus"</span>: <span class="number">0</span>,
+      <span class="key">"stage"</span>: <span class="number">3</span>,
+      <span class="key">"boot"</span>: <span class="number">1</span>,
+      <span class="key">"os"</span>: <span class="string">"Windows 10 Pro x64"</span>,
+      <span class="key">"online"</span>: <span class="number">15</span>,
+      <span class="key">"serverName"</span>: <span class="string">"Server01"</span>,
+      <span class="key">"children"</span>: [
+        {
+          <span class="key">"id"</span>: <span class="string">"{44444444-4444-4444-4444-444444444444}"</span>,
+          <span class="key">"parentGuid"</span>: <span class="string">"{33333333-3333-3333-3333-333333333333}"</span>,
+          <span class="key">"label"</span>: <span class="string">"默认配置"</span>,
+          <span class="key">"type1"</span>: <span class="number">1</span>,
+          <span class="key">"children"</span>: [
+            {
+              <span class="key">"id"</span>: <span class="string">"{55555555-5555-5555-5555-555555555555}"</span>,
+              <span class="key">"parentGuid"</span>: <span class="string">"{44444444-4444-4444-4444-444444444444}"</span>,
+              <span class="key">"label"</span>: <span class="string">"还原点1"</span>
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  <span class="key">"message"</span>: <span class="string">"查询卷成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 创建卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/create</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">创建新的卷 (系统镜像、游戏盘或虚拟盘)。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>parentGuid</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>父卷 GUID (创建子卷时必填)</td>
+                            </tr>
+                            <tr>
+                                <td>name</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>卷名称</td>
+                            </tr>
+                            <tr>
+                                <td>type1</td>
+                                <td>uint32</td>
+                                <td>是</td>
+                                <td>类型: 1=系统盘, 2=游戏盘, 3=虚拟盘</td>
+                            </tr>
+                            <tr>
+                                <td>path1</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>存储路径</td>
+                            </tr>
+                            <tr>
+                                <td>size1</td>
+                                <td>uint64</td>
+                                <td>是</td>
+                                <td>大小 (字节)</td>
+                            </tr>
+                            <tr>
+                                <td>boot</td>
+                                <td>uint32</td>
+                                <td>否</td>
+                                <td>是否启动卷: 0=否, 1=是</td>
+                            </tr>
+                            <tr>
+                                <td>split</td>
+                                <td>uint32</td>
+                                <td>否</td>
+                                <td>是否切片: 0=否, 1=是</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/volume/create
+Content-Type: application/json
+
+{
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+  <span class="key">"name"</span>: <span class="string">"Win11企业版"</span>,
+  <span class="key">"type1"</span>: <span class="number">1</span>,
+  <span class="key">"path1"</span>: <span class="string">"D:\\Images\\Win11.vhd"</span>,
+  <span class="key">"size1"</span>: <span class="number">64424509440</span>,  <span class="comment">// 60GB</span>
+  <span class="key">"boot"</span>: <span class="number">1</span>,
+  <span class="key">"split"</span>: <span class="number">0</span>,
+  <span class="key">"desc"</span>: <span class="string">"Windows 11 企业版镜像"</span>
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"guid"</span>: <span class="string">"{99999999-9999-9999-9999-999999999999}"</span>,
+    <span class="key">"name"</span>: <span class="string">"Win11企业版"</span>
+  },
+  <span class="key">"message"</span>: <span class="string">"创建卷成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 重命名卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/rename</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">重命名卷。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>卷 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>name</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>新名称</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/volume/rename
+Content-Type: application/json
+
+{
+  <span class="key">"guid"</span>: <span class="string">"{99999999-9999-9999-9999-999999999999}"</span>,
+  <span class="key">"scopeGuid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+  <span class="key">"name"</span>: <span class="string">"Win11企业版-新"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 删除卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/remove</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">删除卷。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>卷 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="warning-box">
+                        <strong>⚠️ 警告:</strong> 删除卷将同时删除其所有子卷,且无法恢复!
+                    </div>
+                </div>
+
+                <!-- 合并卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/merge</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">合并差分卷到基础卷,保存超级模式下的修改。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>卷 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="info-box">
+                        <strong>📌 说明:</strong> 合并操作会将差分层的修改永久写入基础卷,此过程不可逆。
+                    </div>
+                </div>
+
+                <!-- 智能合并 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/smartMerge</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">智能合并卷,自动优化合并策略。</div>
+
+                    <h4>请求参数</h4>
+                    <p>同 merge 接口。</p>
+                </div>
+
+                <!-- 挂载卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/mount</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">挂载卷到服务器,用于直接访问卷内容。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>卷 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>mountPoint</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>挂载点 (盘符或目录)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 卸载卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/unmount</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">卸载已挂载的卷。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>卷 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 导入卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/import</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">导入外部卷到系统。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>path1</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>源文件路径</td>
+                            </tr>
+                            <tr>
+                                <td>name</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>卷名称</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 导出卷 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/volume/export</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">导出卷到外部存储。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>卷 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>targetPath</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>目标路径</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 硬件管理 -->
+            <section id="hardware" class="section">
+                <h2>🔧 硬件管理 API</h2>
+                <p>管理服务器硬件资源,包括磁盘、网卡、缓存等。</p>
+
+                <!-- 查询磁盘 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/hardware/queryDisk</span>
+                    </div>
+                    <div class="description">查询服务器磁盘信息。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"guid"</span>: <span class="string">"{AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA}"</span>,
+      <span class="key">"diskName"</span>: <span class="string">"D:"</span>,
+      <span class="key">"diskPath"</span>: <span class="string">"D:\\"</span>,
+      <span class="key">"totalSize"</span>: <span class="number">2000398934016</span>,  <span class="comment">// 约2TB</span>
+      <span class="key">"freeSize"</span>: <span class="number">500000000000</span>,
+      <span class="key">"diskType"</span>: <span class="number">1</span>,  <span class="comment">// 1=数据盘, 2=缓存盘</span>
+      <span class="key">"status"</span>: <span class="number">1</span>  <span class="comment">// 1=正常, 0=异常</span>
+    }
+  ],
+  <span class="key">"message"</span>: <span class="string">"查询磁盘成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 添加磁盘 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/hardware/addDisk</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">添加新磁盘到系统。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>diskPath</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>磁盘路径</td>
+                            </tr>
+                            <tr>
+                                <td>diskType</td>
+                                <td>int</td>
+                                <td>是</td>
+                                <td>磁盘类型: 1=数据盘, 2=缓存盘</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 查询网卡 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/hardware/queryNetcard</span>
+                    </div>
+                    <div class="description">查询服务器网卡信息。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"guid"</span>: <span class="string">"{BBBBBBBB-BBBB-BBBB-BBBB-BBBBBBBBBBBB}"</span>,
+      <span class="key">"name"</span>: <span class="string">"Intel(R) Ethernet Connection"</span>,
+      <span class="key">"mac"</span>: <span class="string">"00:11:22:33:44:55"</span>,
+      <span class="key">"ip"</span>: <span class="string">"192.168.20.200"</span>,
+      <span class="key">"status"</span>: <span class="number">1</span>,  <span class="comment">// 1=活动, 0=未活动</span>
+      <span class="key">"speed"</span>: <span class="number">1000</span>  <span class="comment">// Mbps</span>
+    }
+  ],
+  <span class="key">"message"</span>: <span class="string">"查询网卡成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 创建L2缓存 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/hardware/createL2Cache</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">创建二级缓存。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>name</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>缓存名称</td>
+                            </tr>
+                            <tr>
+                                <td>path</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>缓存路径</td>
+                            </tr>
+                            <tr>
+                                <td>size</td>
+                                <td>uint64</td>
+                                <td>是</td>
+                                <td>缓存大小 (MB)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PNP管理 -->
+            <section id="pnp" class="section">
+                <h2>🔌 PNP 管理 API</h2>
+                <p>管理即插即用 (Plug and Play) 驱动库。</p>
+
+                <!-- 查询本地PNP -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/pnp/localQuery</span>
+                    </div>
+                    <div class="description">查询本地 PNP 驱动库。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>type</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>驱动类型 (显卡、声卡、网卡等)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"guid"</span>: <span class="string">"{CCCCCCCC-CCCC-CCCC-CCCC-CCCCCCCCCCCC}"</span>,
+      <span class="key">"type"</span>: <span class="string">"显卡"</span>,
+      <span class="key">"vendor"</span>: <span class="string">"NVIDIA"</span>,
+      <span class="key">"model"</span>: <span class="string">"GeForce RTX 3060"</span>,
+      <span class="key">"version"</span>: <span class="string">"528.49"</span>,
+      <span class="key">"updateTime"</span>: <span class="string">"2023-06-15"</span>
+    }
+  ],
+  <span class="key">"message"</span>: <span class="string">"查询PNP成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 更新PNP -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/pnp/localUpdate</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">从官方库更新本地 PNP 驱动。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>guids</td>
+                                <td>[]string</td>
+                                <td>否</td>
+                                <td>要更新的驱动 GUID 列表 (空=全部)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 上传PNP -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/pnp/localUpload</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">上传自定义 PNP 驱动到本地库。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>scopeGuid</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所 GUID</td>
+                            </tr>
+                            <tr>
+                                <td>type</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>驱动类型</td>
+                            </tr>
+                            <tr>
+                                <td>file</td>
+                                <td>file</td>
+                                <td>是</td>
+                                <td>驱动文件 (multipart/form-data)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 场所管理 -->
+            <section id="scope" class="section">
+                <h2>🏢 场所管理 API</h2>
+                <p>管理网吧、机房等物理场所。</p>
+
+                <!-- 创建场所 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/scope/create</span>
+                        <span class="badge leader">Leader Only</span>
+                    </div>
+                    <div class="description">创建新场所。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>name</td>
+                                <td>string</td>
+                                <td>是</td>
+                                <td>场所名称</td>
+                            </tr>
+                            <tr>
+                                <td>address</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>场所地址</td>
+                            </tr>
+                            <tr>
+                                <td>contact</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>联系人</td>
+                            </tr>
+                            <tr>
+                                <td>phone</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>联系电话</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>请求示例</h4>
+                    <div class="code-block">
+POST /api/scope/create
+Content-Type: application/json
+
+{
+  <span class="key">"name"</span>: <span class="string">"XX网咖一店"</span>,
+  <span class="key">"address"</span>: <span class="string">"北京市朝阳区XX路XX号"</span>,
+  <span class="key">"contact"</span>: <span class="string">"张经理"</span>,
+  <span class="key">"phone"</span>: <span class="string">"13800138000"</span>
+}
+                    </div>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"guid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+    <span class="key">"name"</span>: <span class="string">"XX网咖一店"</span>
+  },
+  <span class="key">"message"</span>: <span class="string">"创建场所成功"</span>
+}
+                    </div>
+                </div>
+
+                <!-- 查询场所 -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/scope/query</span>
+                    </div>
+                    <div class="description">查询场所信息。</div>
+
+                    <h4>请求参数</h4>
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>字段</th>
+                                <th>类型</th>
+                                <th>必填</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>guid</td>
+                                <td>string</td>
+                                <td>否</td>
+                                <td>场所 GUID (空=查询所有)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>响应示例</h4>
+                    <div class="code-block">
+{
+  <span class="key">"state"</span>: <span class="string">"success"</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"guid"</span>: <span class="string">"{22222222-2222-2222-2222-222222222222}"</span>,
+      <span class="key">"name"</span>: <span class="string">"XX网咖一店"</span>,
+      <span class="key">"address"</span>: <span class="string">"北京市朝阳区XX路XX号"</span>,
+      <span class="key">"contact"</span>: <span class="string">"张经理"</span>,
+      <span class="key">"phone"</span>: <span class="string">"13800138000"</span>,
+      <span class="key">"workstationCount"</span>: <span class="number">50</span>,
+      <span class="key">"onlineCount"</span>: <span class="number">35</span>
+    }
+  ],
+  <span class="key">"message"</span>: <span class="string">"查询场所成功"</span>
+}
+                    </div>
+                </div>
+            </section>
+
+            <!-- 快速参考 -->
+            <section id="quick-reference" class="section">
+                <h2>⚡ 快速参考</h2>
+
+                <h3>GUID 格式</h3>
+                <p>所有 GUID 字段必须遵循以下格式:</p>
+                <div class="code-block">
+{XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}
+                </div>
+                <p>示例: <code>{12345678-1234-1234-1234-123456789ABC}</code></p>
+
+                <h3>MAC 地址格式</h3>
+                <div class="code-block">
+AA:BB:CC:DD:EE:FF
+                </div>
+
+                <h3>常用状态码</h3>
+                <table class="param-table">
+                    <thead>
+                        <tr>
+                            <th>模块</th>
+                            <th>状态</th>
+                            <th>值</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="5">卷工作状态</td>
+                            <td>正常</td>
+                            <td>0</td>
+                            <td>卷处于正常状态</td>
+                        </tr>
+                        <tr>
+                            <td>挂载</td>
+                            <td>1</td>
+                            <td>卷已挂载</td>
+                        </tr>
+                        <tr>
+                            <td>合并</td>
+                            <td>2</td>
+                            <td>卷正在合并</td>
+                        </tr>
+                        <tr>
+                            <td>超管</td>
+                            <td>3</td>
+                            <td>超级管理员模式</td>
+                        </tr>
+                        <tr>
+                            <td>异常</td>
+                            <td>4</td>
+                            <td>卷异常</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">卷类型</td>
+                            <td>系统盘</td>
+                            <td>1</td>
+                            <td>操作系统镜像</td>
+                        </tr>
+                        <tr>
+                            <td>游戏盘</td>
+                            <td>2</td>
+                            <td>游戏资源盘</td>
+                        </tr>
+                        <tr>
+                            <td>虚拟盘</td>
+                            <td>3</td>
+                            <td>虚拟磁盘</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>错误处理</h3>
+                <p>所有错误均通过响应中的 <code>state</code> 字段标识:</p>
+                <ul>
+                    <li><strong>success:</strong> 操作成功</li>
+                    <li><strong>failed:</strong> 操作失败,详情见 <code>message</code> 和 <code>data</code> 字段</li>
+                </ul>
+
+                <h3>常见错误示例</h3>
+                <div class="code-block">
+<span class="comment">// 参数错误</span>
+{
+  <span class="key">"state"</span>: <span class="string">"failed"</span>,
+  <span class="key">"data"</span>: <span class="string">"请求的参数错误"</span>,
+  <span class="key">"message"</span>: <span class="string">"参数错误"</span>
+}
+
+<span class="comment">// 权限错误 (Follower尝试执行Leader操作)</span>
+{
+  <span class="key">"state"</span>: <span class="string">"failed"</span>,
+  <span class="key">"data"</span>: <span class="string">"当前节点非Leader,无法执行此操作"</span>,
+  <span class="key">"message"</span>: <span class="string">"权限不足"</span>
+}
+
+<span class="comment">// 资源不存在</span>
+{
+  <span class="key">"state"</span>: <span class="string">"failed"</span>,
+  <span class="key">"data"</span>: <span class="string">"找不到指定的工作站"</span>,
+  <span class="key">"message"</span>: <span class="string">"查询客户机失败"</span>
+}
+                </div>
+            </section>
+
+            <!-- 最佳实践 -->
+            <section id="best-practices" class="section">
+                <h2>✅ 最佳实践</h2>
+
+                <h3>1. 批量操作</h3>
+                <p>尽可能使用批量操作接口,减少网络往返次数:</p>
+                <div class="code-block">
+<span class="comment">// ✅ 推荐: 批量删除</span>
+{
+  <span class="key">"guids"</span>: [<span class="string">"{guid1}"</span>, <span class="string">"{guid2}"</span>, <span class="string">"{guid3}"</span>],
+  <span class="key">"scopeGuid"</span>: <span class="string">"{scope}"</span>
+}
+
+<span class="comment">// ❌ 不推荐: 多次单个删除</span>
+<span class="comment">// 循环调用删除接口</span>
+                </div>
+
+                <h3>2. 错误处理</h3>
+                <p>始终检查响应的 <code>state</code> 字段:</p>
+                <div class="code-block">
+<span class="comment">// JavaScript 示例</span>
+const response = await fetch('/api/workstation/create', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(data)
+});
+
+const result = await response.json();
+
+if (result.state === 'success') {
+  console.log('操作成功:', result.data);
+} else {
+  console.error('操作失败:', result.message);
+  <span class="comment">// 处理错误...</span>
+}
+                </div>
+
+                <h3>3. GUID 验证</h3>
+                <p>确保 GUID 格式正确,包含花括号:</p>
+                <div class="code-block">
+<span class="comment">// ✅ 正确</span>
+<span class="string">"{12345678-1234-1234-1234-123456789ABC}"</span>
+
+<span class="comment">// ❌ 错误 (缺少花括号)</span>
+<span class="string">"12345678-1234-1234-1234-123456789ABC"</span>
+
+<span class="comment">// ❌ 错误 (小写)</span>
+<span class="string">"{12345678-1234-1234-1234-123456789abc}"</span>
+                </div>
+
+                <h3>4. 分页查询</h3>
+                <p>处理大量数据时使用分页:</p>
+                <div class="code-block">
+{
+  <span class="key">"scopeGuid"</span>: <span class="string">"{scope}"</span>,
+  <span class="key">"page"</span>: <span class="number">1</span>,
+  <span class="key">"pageSize"</span>: <span class="number">50</span>  <span class="comment">// 建议每页50-100条</span>
+}
+                </div>
+
+                <h3>5. 超级模式使用</h3>
+                <div class="warning-box">
+                    <strong>⚠️ 重要:</strong>
+                    <ul>
+                        <li>开启超级模式前确保其他工作站已关闭</li>
+                        <li>超级模式下的修改会永久保存到镜像</li>
+                        <li>关闭超级模式后,修改将应用到所有使用该镜像的工作站</li>
+                        <li>操作前务必做好镜像备份</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 联系与支持 -->
+            <section id="support" class="section">
+                <h2>📞 联系与支持</h2>
+
+                <h3>技术支持</h3>
+                <p>如遇到 API 使用问题,请:</p>
+                <ul>
+                    <li>检查请求参数格式是否正确</li>
+                    <li>确认 Leader/Follower 角色与接口权限匹配</li>
+                    <li>查看服务端日志获取详细错误信息</li>
+                    <li>参考本文档中的示例代码</li>
+                </ul>
+
+                <h3>版本信息</h3>
+                <table class="param-table">
+                    <tr>
+                        <td><strong>API 版本</strong></td>
+                        <td>2.0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>文档版本</strong></td>
+                        <td>2.0.0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>最后更新</strong></td>
+                        <td>2025-11-15</td>
+                    </tr>
+                </table>
+
+                <h3>更新日志</h3>
+                <ul>
+                    <li><strong>2.0.0 (2025-11-15):</strong> 初始版本发布</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop">↑ 返回顶部</a>
+
+    <script>
+        // 返回顶部按钮
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
